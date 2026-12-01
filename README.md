@@ -41,7 +41,7 @@ Users must obtain the project database separately to train the models or reprodu
 ## Project Structure
 
 
-'''text
+```text
 Inventory-Invoice-Analytics/
 │
 ├── freight_cost_prediction/
@@ -76,7 +76,7 @@ Inventory-Invoice-Analytics/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-'''
+```
 
 
 ## Installation
