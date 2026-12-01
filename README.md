@@ -41,27 +41,27 @@ Users must obtain the project database separately to train the models or reprodu
 ## Project Structure
 
 
+'''text
 Inventory-Invoice-Analytics/
 │
-│
 ├── freight_cost_prediction/
-│   ├── train.py
-│   ├── model.py
-│   └── preprocessing.py
+│   ├── data_preprocessing.py
+│   ├── modeling_evaluation.py
+│   └── train.py
 │
 ├── invoice_flagging/
-│   ├── train.py
-│   ├── model.py
-│   └── preprocess.py
+│   ├── data_preprocessing.py
+│   ├── modeling_evaluation.py
+│   └── train.py
 │
 ├── inference/
+│   ├── extract_invoice_fields.py
 │   ├── predict_freight.py
-│   ├── predict_invoice_flag.py
-│   └── extract_invoice_fields.py
+│   └── predict_invoice_flag.py
 │
 ├── models/
-│   ├── predict_freight_model.pkl
 │   ├── predict_flag_invoice.pkl
+│   ├── predict_freight_model.pkl
 │   └── scaler.pkl
 │
 ├── notebooks/
@@ -72,8 +72,11 @@ Inventory-Invoice-Analytics/
 │   └── 1_Run_Invoice_Analysis.py
 │
 ├── Home.py
+├── invoice_counts.json
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
+'''
 
 
 ## Installation
