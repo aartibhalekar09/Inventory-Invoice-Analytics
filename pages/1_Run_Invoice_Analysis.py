@@ -1,7 +1,17 @@
+
 import sys
 import os
+import shutil
+from pathlib import Path
+from dotenv import load_dotenv
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+# Get the main project folder
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+# Load environment variables from .env
+load_dotenv(PROJECT_DIR / ".env")
+
+# Add project folder to Python path
+sys.path.append(str(PROJECT_DIR))
 
 import streamlit as st
 import json
@@ -17,10 +27,20 @@ import re
 from inference.predict_freight import predict_freight_cost
 from inference.predict_invoice_flag import predict_invoice_flag
 
-count_file = "invoice_counts.json"
-# ---------------- TESSERACT PATH ----------------
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-# ------------------------------------------------
+# Configure Tesseract
+TESSERACT_PATH = os.getenv("TESSERACT_CMD") or shutil.which("tesseract")
+
+if TESSERACT_PATH:
+    pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
+
+# Configure Poppler
+POPPLER_PATH = os.getenv("POPPLER_PATH")
+
+if POPPLER_PATH:
+    POPPLER_PATH = str(Path(POPPLER_PATH).resolve())
+
+# Locate invoice count file
+count_file = PROJECT_DIR / "invoice_counts.json"
 
 # ----------------LOAD COUNTS FROM FILE IF EXIST---------------------
 if "total_invoices" not in st.session_state:
@@ -69,9 +89,8 @@ st.sidebar.success("ML Models Loaded")
 
 st.sidebar.divider()
 
-st.sidebar.subheader("📈 Quick Stats")
-st.sidebar.metric("Invoices Processed", st.session_state.total_invoices)
-st.sidebar.metric("Fraud Detected", st.session_state.fraud_count)
+# Placeholder for updated statistics
+stats_placeholder = st.sidebar.empty()
 
 # Reset button
 if st.sidebar.button("🔄 Reset Stats"):
@@ -110,7 +129,7 @@ if uploaded_file is not None:
         elif file_name.endswith("pdf"):
             images = convert_from_bytes(
                 uploaded_file.read(),
-                poppler_path=r"E:\poppler-25.12.0\Library\bin"
+                poppler_path=POPPLER_PATH
             )
 
             for img in images:
@@ -214,3 +233,19 @@ if uploaded_file is not None:
                 st.error("🚨 Invoice requires **MANUAL APPROVAL**")
             else:
                 st.success("✅ Invoice is **SAFE for Auto-Approval**")
+
+# ----------- DISPLAY UPDATED COUNTERS -----------
+
+with stats_placeholder.container():
+
+    st.subheader("📈 Quick Stats")
+
+    st.metric(
+        "Invoices Processed",
+        st.session_state.total_invoices
+    )
+
+    st.metric(
+        "Fraud Detected",
+        st.session_state.fraud_count
+    )

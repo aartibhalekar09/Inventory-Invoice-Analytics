@@ -10,13 +10,18 @@ from modeling_evaluation import (
     evaluate_model
 )
 
+
 def main():
-    db_path = r"E:\PROJECT_FINAL1\Inventory-Invoice-Analytics\data\inventory.db"
-    model_dir = Path("models")
+    # Get the main project folder
+    project_dir = Path(__file__).resolve().parents[1]
+
+    # Database and model folder paths
+    db_path = project_dir / "data" / "inventory.db"
+    model_dir = project_dir / "models"
     model_dir.mkdir(exist_ok=True)
 
     # Load data
-    df = load_vendor_invoice_data(r"E:\PROJECT_FINAL1\Inventory-Invoice-Analytics\data\inventory.db")
+    df = load_vendor_invoice_data(db_path)
 
     # Prepare data
     X, y = prepare_features(df)

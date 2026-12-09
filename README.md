@@ -115,19 +115,22 @@ pip install -r requirements.txt
 
 **Tesseract OCR**
 
-Grab it from https://github.com/UB-Mannheim/tesseract/wiki and install it. If needed, point the project to your install location:
+Install Tesseract OCR on your system:
 
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+https://github.com/tesseract-ocr/tesseract
+
+Make sure Tesseract is added to your system PATH, or configure its executable location using the `TESSERACT_CMD` environment variable.
 
 
-**Poppler**
+**Poppler Setup (Required for PDF Processing)**
 
-Download Poppler for Windows and extract it somewhere, e.g.:
+Install Poppler for your operating system:
 
-E:\poppler\Library\bin
+https://github.com/oschwartz10612/poppler-windows/releases
 
-Then update the path in the code:
-convert_from_bytes(pdf_bytes, poppler_path=r"E:\poppler\Library\bin")
+Add the Poppler `Library/bin` directory to your system PATH, or configure its location using the `POPPLER_PATH` environment variable.
+
+**Note:** Image-based invoices require Tesseract. PDF invoice processing requires both Tesseract and Poppler.
 
 
 ## Running It

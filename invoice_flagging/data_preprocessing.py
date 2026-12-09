@@ -3,9 +3,17 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 import joblib
+from pathlib import Path
 
 def load_invoice_data():
-    conn = sqlite3.connect(r"E:\PROJECT_FINAL1\Inventory-Invoice-Analytics\data\inventory.db")
+    # Get the main project folder
+    project_dir = Path(__file__).resolve().parents[1]
+
+    # Get the database path
+    db_path = project_dir / "data" / "inventory.db"
+
+    # Connect to database
+    conn = sqlite3.connect(db_path)
 
     query = """
     WITH purchase_agg AS (
